@@ -43,11 +43,11 @@ A page's URL comes from its file path under `docs/`. Do not set `id` or `slug` i
 - **Standards and regulations**: use the identifier as it is commonly cited (`nis2`, `iec-62443`, `nist-sp-800-161`, `etsi-en-304-623-...`), or a short name for an instrument without one (`eu-cyber-resilience-act`).
 - **No clashes**: no two pages in the same section share a final segment.
 
-Blog posts use the Docusaurus default for date-prefixed files: `blog/2026-03-21-trivy-ecosystem-compromise.md` is served at `/blog/2026/03/21/trivy-ecosystem-compromise/`. Keep this pattern; it is already published. Tag, archive, and author pages (`/blog/tags/**`, `/blog/archive/**`, `/blog/authors/**`) stay out of the sitemap, and the feeds resolve at `/blog/rss.xml` and `/blog/atom.xml`.
+Blog posts use the Docusaurus default for date-prefixed files: `blog/2026-03-21-trivy-ecosystem-compromise.md` is served at `/blog/2026/03/21/trivy-ecosystem-compromise/`. Keep this pattern; it is already published. When a file name has a second date-like run after the prefix (a standard number such as `EN 40000-1-1`), Docusaurus can read the date from that run instead, so such a post sets `date` and `slug` in front matter to keep the pattern (see the [style guide](style-guide.md#file-and-front-matter)). Tag, archive, and author pages (`/blog/tags/**`, `/blog/archive/**`, `/blog/authors/**`) stay out of the sitemap, and the feeds resolve at `/blog/rss.xml` and `/blog/atom.xml`.
 
 ### URL Stability
 
-The site is live at its canonical domain, so its URLs may already be linked from elsewhere and indexed. Treat every published URL, including blog post URLs, as permanent: rename or move a page only when the gain is worth it, and only together with a redirect from the old URL. The site has no redirect plugin yet, so adding `@docusaurus/plugin-client-redirects` is part of the first change that moves a published page.
+The site is live at its canonical domain, so its URLs may already be linked from elsewhere and indexed. Treat every published URL, including blog post URLs, as permanent: rename or move a page only when the gain is worth it, and only together with a redirect from the old URL. Add each redirect to the `@docusaurus/plugin-client-redirects` entry in `docusaurus.config.ts`, from the old URL to the new one.
 
 ### Linking News Posts
 

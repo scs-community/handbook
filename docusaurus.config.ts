@@ -46,6 +46,26 @@ const config: Config = {
     },
   },
 
+  plugins: [
+    // Fails the build on JSON-LD page URLs that do not match trailingSlash
+    // (src/lib/structuredData.ts).
+    './src/plugins/structured-data-check.mjs',
+    // Redirects for moved published URLs (see URL Stability in
+    // navigation-structure.md).
+    [
+      '@docusaurus/plugin-client-redirects',
+      {
+        redirects: [
+          {
+            // Docusaurus read the date from "0000-1-1" in the file name.
+            from: '/blog/0000/1/1/2026-11-19-cra-standards-en-4and-1-2/',
+            to: '/blog/2026/11/19/cra-standards-en-40000-1-1-and-1-2/',
+          },
+        ],
+      },
+    ],
+  ],
+
   presets: [
     [
       'classic',
